@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
+<?import javafx.scene.control.TextArea?>
+
+<VBox spacing="15" style="-fx-padding: 20;" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.PostDetailController">
+    <Button text="← Back" onAction="#onBack" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+    <Label fx:id="lblTitle" style="-fx-font-size: 24px; -fx-font-weight: bold;" wrapText="true"/>
+    <Label fx:id="lblMetadata" style="-fx-text-fill: gray;"/>
+    <TextFlow><Text fx:id="txtContent" style="-fx-font-size: 14px;"/></TextFlow>
+    <FlowPane fx:id="tagsContainer" hgap="5"/>
+    <Separator/>
+    <Label text="Comments" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <VBox fx:id="commentsContainer" spacing="10"/>
+    <TextArea fx:id="txtCommentInput" promptText="Write a comment..." prefRowCount="3" wrapText="true" style="-fx-background-color: transparent; -fx-text-box-border: transparent; -fx-focus-color: transparent;"/>
+    <Button text="Post Comment" onAction="#onAddComment" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+</VBox>
