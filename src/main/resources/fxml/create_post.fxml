@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.CreatePostController">
+    <children>
+        <VBox spacing="10" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0" style="-fx-padding: 12;">
+            <children>
+                <Label text="Create Post" style="-fx-font-size:18px; -fx-font-weight:600;" />
+                <TextField fx:id="txtTitle" promptText="Title" style=" -fx-text-box-border: transparent; -fx-focus-color: transparent;" />
+                <TextArea fx:id="txtContent" promptText="Write your post..." wrapText="true" prefRowCount="8" style="-fx-background-color: transparent; -fx-text-box-border: transparent; -fx-focus-color: transparent;" />
+                <TextField fx:id="txtTags" promptText="Tags (comma-separated)" style="-fx-text-box-border: transparent; -fx-focus-color: transparent;" />
+                <HBox spacing="8">
+                    <children>
+                        <Button fx:id="btnSubmit" text="Submit" />
+                        <Button fx:id="btnCancel" text="Cancel" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
+
