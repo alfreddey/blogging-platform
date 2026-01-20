@@ -43,13 +43,7 @@ public class HomeController {
             return;
         }
 
-        filteredData.setPredicate(post -> {
-                lblHeader.setText("Search Results");
-                return post.getTitle().toLowerCase().contains(query) ||
-                        post.getContent().toLowerCase().contains(query);
-        });
-
-        renderCards(filteredData);
+        renderCards(postService.searchPosts(query));
     }
 
     public void setPosts(List<Post> posts) {
