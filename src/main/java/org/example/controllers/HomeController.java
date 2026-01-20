@@ -12,12 +12,8 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import org.example.cache.MapBasedPostCache;
-import org.example.dao.MongoDBPostDAO;
-import org.example.dao.MongoDBUserDAO;
 import org.example.interfaces.services.PostService;
 import org.example.models.Post;
-//import org.example.services.PostServiceImpl;
 import org.example.services.PostServiceImplRegistry;
 
 import java.util.List;
@@ -32,7 +28,6 @@ public class HomeController {
 
     private DashboardController parentDashboard;
 
-//    private final PostService postService = new PostServiceImpl(new MongoDBPostDAO(new MongoDBUserDAO()), new MapBasedPostCache());
     private final PostService postService = PostServiceImplRegistry.getInstance();
     public void setParentController(DashboardController parent) {
         this.parentDashboard = parent;

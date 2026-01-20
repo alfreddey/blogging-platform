@@ -4,7 +4,6 @@ import com.mongodb.client.model.Aggregates;
 import com.mongodb.client.model.search.SearchOperator;
 import com.mongodb.client.model.search.SearchPath;
 import org.bson.types.ObjectId;
-import org.example.config.MongoConfig;
 import org.example.interfaces.dao.PostDAO;
 
 import static com.mongodb.client.model.Filters.eq;
@@ -14,7 +13,6 @@ import org.bson.Document;
 import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
-import com.mongodb.client.MongoDatabase;
 import org.example.interfaces.dao.UserDAO;
 import org.example.models.Comment;
 import org.example.models.Post;
@@ -29,15 +27,6 @@ public class MongoDBPostDAO implements PostDAO {
 
     private final String DATABASE_NAME = "blogging_platform";
     private final String COLLECTION_NAME = "posts";
-
-//    public MongoDBPostDAO(UserDAO userDAO) {
-//        MongoDatabase database = MongoConfig
-//                .getMongoClient()
-//                .getDatabase(DATABASE_NAME);
-//
-//        this.postCollection = database.getCollection(COLLECTION_NAME);
-//        this.userDAO = userDAO;
-//    }
 
     public MongoDBPostDAO(UserDAO userDAO, MongoCollection<Document> postCollection) {
         this.postCollection = postCollection;
@@ -63,7 +52,7 @@ public class MongoDBPostDAO implements PostDAO {
                 .append("content", post.getContent())
                 .append("authorId", new ObjectId(author.getId()))
                 .append("likes", 0)
-                .append("tags", tags) // must be array
+                .append("tags", tags) // must be Array
                 .append("comments", new ArrayList<Document>())
                 .append("createdAt", new java.util.Date()); // must be Date
 

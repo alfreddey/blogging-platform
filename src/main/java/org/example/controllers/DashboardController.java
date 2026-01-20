@@ -6,15 +6,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
-import org.example.cache.MapBasedPostCache;
-import org.example.dao.MongoDBPostDAO;
-import org.example.dao.MongoDBUserDAO;
 import org.example.models.Post;
 import org.example.interfaces.services.PostService;
 import org.example.services.PostServiceImplRegistry;
-//import org.example.services.PostServiceImpl;
 
 import java.io.IOException;
 import java.lang.reflect.Constructor;
@@ -24,9 +19,8 @@ public class DashboardController {
 
     @FXML private Button btnHome, btnCreate, btnLogout;
     @FXML private StackPane pageContainer;
-
-//    private final PostService postService = new PostServiceImpl(new MongoDBPostDAO(new MongoDBUserDAO()), new MapBasedPostCache());
     private final PostService postService = PostServiceImplRegistry.getInstance();
+
     @FXML
     public void initialize() {
         setIcon(btnHome, "fa-home", "🏠");
@@ -107,11 +101,9 @@ public class DashboardController {
             Class<?> fontIconClass = Class.forName("org.kordamp.ikonli.javafx.FontIcon");
             Constructor<?> ctor = fontIconClass.getConstructor(String.class);
             Object fontIcon = ctor.newInstance(ikonli);
-            // set a style on the icon if desired
             fontIconClass.getMethod("setIconSize", int.class).invoke(fontIcon, 20);
             btn.setGraphic((Node) fontIcon);
         } catch (Exception ex) {
-            // fallback to emoji label
             Label l = new Label(fallback);
             l.setStyle("-fx-font-size:18px; -fx-text-fill: #cbd5e1;");
             btn.setGraphic(l);

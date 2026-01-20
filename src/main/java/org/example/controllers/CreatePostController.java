@@ -4,12 +4,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import org.example.cache.MapBasedPostCache;
-import org.example.dao.MongoDBPostDAO;
-import org.example.dao.MongoDBUserDAO;
 import org.example.models.Post;
 import org.example.interfaces.services.PostService;
-//import org.example.services.PostServiceImpl;
 import org.example.services.PostServiceImplRegistry;
 
 import java.util.List;
@@ -32,7 +28,6 @@ public class CreatePostController {
     private Button btnCancel;
 
     private DashboardController parent;
-//    private final PostService postService = new PostServiceImpl(new MongoDBPostDAO(new MongoDBUserDAO()), new MapBasedPostCache());
     private final PostService postService = PostServiceImplRegistry.getInstance();
 
     public void setParentController(DashboardController parent) {

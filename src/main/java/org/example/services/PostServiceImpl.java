@@ -19,12 +19,6 @@ class PostServiceImpl implements PostService {
     private final Cache<Post> cache;
     private final int POST_LIMIT = 10;
 
-
-//    public PostServiceImpl(PostDAO postDAO, Cache<Post> cache) {
-//        this.postDAO = postDAO;
-//        this.cache = cache;
-//    }
-
     PostServiceImpl() {
         this.postDAO = new MongoDBPostDAO(
                 new MongoDBUserDAO(),
