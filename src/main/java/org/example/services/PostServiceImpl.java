@@ -34,11 +34,11 @@ class PostServiceImpl implements PostService {
         Post cached = cache.getById(id);
 
         if (cached != null) {
-            System.out.println("Cache hit 🔥");
+            System.out.println("Cache hit");
             return cached;
         }
 
-        System.out.println("Cache miss ❄️ — fetching from DB");
+        System.out.println("Cache miss — fetching from DB");
         Post post = postDAO.getById(id);
 
         if (post != null) {
