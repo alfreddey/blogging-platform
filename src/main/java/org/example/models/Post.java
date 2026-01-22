@@ -1,15 +1,17 @@
 package org.example.models;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Post {
+    private String id;
     private String createdAt;
     private String title;
     private String content;
     private int likes;
     private String authorEmail;
     private List<String> tags;
-    private List<Comment> comments;
+    public List<Comment> comments = new ArrayList<>();
 
     public Post() {}
 
@@ -45,6 +47,14 @@ public class Post {
 
     public List<Comment> getComments() {
         return comments;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public void setContent(String content) {

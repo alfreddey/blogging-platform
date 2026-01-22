@@ -47,7 +47,12 @@ public class MongoDBPostDAO implements PostDAO {
             tags = new ArrayList<>();
         }
 
+        var objectId = new ObjectId();
+
+        post.setId(objectId.toHexString());
+
         Document newPost = new Document()
+                .append("_id", objectId) // must be ObjectId
                 .append("title", post.getTitle())
                 .append("content", post.getContent())
                 .append("authorId", new ObjectId(author.getId()))
@@ -135,6 +140,7 @@ public class MongoDBPostDAO implements PostDAO {
 
         var post = new Post();
 
+        post.setId(doc.getObjectId("_id").toHexString());
         post.setCreatedAt(doc.getObjectId("_id").toHexString());
         post.setTitle(doc.getString("title"));
         post.setContent(doc.getString("content"));
@@ -150,7 +156,7 @@ public class MongoDBPostDAO implements PostDAO {
                             cDoc.getString("text"),
                             cDoc.getObjectId("authorId").toHexString()))
                     .toList();
-            post.setComments(comments);
+            post.setComments(new ArrayList<>(comments));
         }
 
         return post;

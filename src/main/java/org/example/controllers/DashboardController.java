@@ -7,8 +7,11 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+import org.example.dao.MongoDBCommentDAO;
+import org.example.interfaces.services.CommentService;
 import org.example.models.Post;
 import org.example.interfaces.services.PostService;
+import org.example.services.CommentServiceImpl;
 import org.example.services.PostServiceImplRegistry;
 
 import java.io.IOException;
@@ -20,6 +23,7 @@ public class DashboardController {
     @FXML private Button btnHome, btnCreate, btnLogout;
     @FXML private StackPane pageContainer;
     private final PostService postService = PostServiceImplRegistry.getInstance();
+    private final CommentService commentService = new CommentServiceImpl(new MongoDBCommentDAO());
 
     @FXML
     public void initialize() {

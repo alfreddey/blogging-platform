@@ -13,6 +13,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User getUserByEmail(String email) {
-        return userDAO.getById(email);
+        return userDAO.getByEmail(email);
     }
 }

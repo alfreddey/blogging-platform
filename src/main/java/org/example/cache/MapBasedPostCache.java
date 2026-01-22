@@ -13,7 +13,7 @@ public class MapBasedPostCache implements Cache<Post> {
 
     @Override
     public void put(Post post) {
-        postMap.put(post.getCreatedAt(), post);
+        postMap.put(post.getId(), post);
         postList.add(post);
     }
 
