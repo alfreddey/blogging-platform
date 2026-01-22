@@ -12,9 +12,9 @@ A simple blogging platform built with JavaFX that allows users to create, edit, 
 
 ## Feature Summary
 The project includes the following features:
-- **Post Creation**: Users can create, edit, and delete blog posts.
+- **Post Creation**: Users can create blogs and post comments under blogs.
 - **Text Editor**: A simple text editor for writing blog content.
-- **Post Management**: View a list of all blog posts with options to edit or delete.
+- **Featured Posts**: Users can browse a blog of featured posts.
 - **User Interface**: A clean and intuitive UI built with JavaFX.
 - **Data Persistence**: Blog posts are saved locally in a file.
 - **Search Functionality**: Users can search for posts by title or content.
