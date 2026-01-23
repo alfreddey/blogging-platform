@@ -43,6 +43,8 @@ public class HomeController {
             return;
         }
 
+        lblHeader.setText("Results");
+
         renderCards(postService.searchPosts(query));
     }
 
