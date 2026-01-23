@@ -1,6 +1,6 @@
 # BLOGGING-PLATFORM
 
-A simple blogging platform built with JavaFX that allows users to create, edit, and manage blog posts with ease.
+A simple blogging platform built with JavaFX that allows users to create blogs and post comments with ease
 
 # Table of Contents
 1. [Feature Summary](#feature-summary)
