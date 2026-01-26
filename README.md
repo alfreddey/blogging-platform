@@ -2,7 +2,7 @@
 
 A simple blogging platform built with JavaFX that allows users to create blogs and post comments with ease
 
-<img src="/assets/Home%20Screen.png" alt="Alt text">
+Visit the asset/ directory for screenshots
 
 # Table of Contents
 1. [Feature Summary](#feature-summary)
