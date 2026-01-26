@@ -30,26 +30,10 @@ public class HomeController {
         this.parentDashboard = parent;
     }
 
-//    @FXML
-//    public void onSearchClick() {
-//        String query = txtSearch.getText().toLowerCase();
-//
-//        if (query.isBlank()) {
-//            lblHeader.setText("Featured");
-//            renderCards(postService.getAllPosts());
-//            return;
-//        }
-//
-//        lblHeader.setText("Results");
-//
-//        renderCards(postService.searchPosts(query));
-//    }
-
     @FXML
     public void onSearchClick() {
         String rawInput = txtSearch.getText();
 
-        // 1. Handle Null or empty/blank inputs (Trimming is key)
         if (rawInput == null || rawInput.isBlank()) {
             resetView();
             return;
@@ -57,13 +41,11 @@ public class HomeController {
 
         String query = rawInput.strip().toLowerCase();
 
-        // 2. Prevent short/spammy queries (Optional but recommended)
         if (query.length() < 2) {
             lblHeader.setText("Search term too short...");
             return;
         }
 
-        // 3. Execute Search
         lblHeader.setText("Results for: \"" + query + "\"");
         List<Post> results = postService.searchPosts(query);
 
