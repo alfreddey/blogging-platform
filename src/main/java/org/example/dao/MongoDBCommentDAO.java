@@ -27,7 +27,7 @@ public class MongoDBCommentDAO implements CommentDAO {
         postCollection.updateOne(
                 Filters.eq("_id", new ObjectId(postId)),
                 Updates.push("comments", new Document()
-                        .append("authorId", new ObjectId(comment.getAuthorId()))
+                        .append("authorEmail", comment.getCommenterEmail())
                         .append("text", comment.getCommentText())
                         .append("createdAt", new Date())
                         .append("replies", new ArrayList<Document>())

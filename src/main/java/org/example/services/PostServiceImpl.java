@@ -4,7 +4,7 @@ import org.example.cache.MapBasedPostCache;
 import org.example.config.MongoConfig;
 import org.example.dao.MongoDBPostDAO;
 import org.example.dao.MongoDBUserDAO;
-import org.example.interfaces.Cache;
+import org.example.interfaces.PostCache;
 import org.example.interfaces.dao.PostDAO;
 import org.example.interfaces.services.PostService;
 import org.example.models.Post;
@@ -16,8 +16,8 @@ class PostServiceImpl implements PostService {
     public static final String BLOG_PLATFORM = "blogging_platform";
     public static final String POSTS = "posts";
     private final PostDAO postDAO;
-    private final Cache<Post> cache;
-    private final int POST_LIMIT = 10;
+    private final PostCache<Post> cache;
+    private final int POST_LIMIT = 25;
 
     PostServiceImpl() {
         this.postDAO = new MongoDBPostDAO(
@@ -46,6 +46,20 @@ class PostServiceImpl implements PostService {
         }
 
         return post;
+    }
+
+    public List<Post> getPostsByAuthorEmail(String authorEmail) {
+        List<Post> cached = cache.getByAuthorEmail(authorEmail);
+
+        if (!cached.isEmpty()) {
+            return cached;
+        }
+
+        List<Post> dbPosts = postDAO.getByAuthorEmail(authorEmail);
+
+        dbPosts.forEach(cache::put);
+
+        return dbPosts;
     }
 
     @Override

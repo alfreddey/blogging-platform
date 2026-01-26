@@ -4,17 +4,13 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.scene.control.Label;
-import javafx.scene.control.Separator;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
 import org.example.interfaces.services.PostService;
 import org.example.models.Post;
 import org.example.services.PostServiceImplRegistry;
+import org.example.ui.PostCard;
 
 import java.util.List;
 
@@ -29,23 +25,58 @@ public class HomeController {
     private DashboardController parentDashboard;
 
     private final PostService postService = PostServiceImplRegistry.getInstance();
+
     public void setParentController(DashboardController parent) {
         this.parentDashboard = parent;
     }
 
+//    @FXML
+//    public void onSearchClick() {
+//        String query = txtSearch.getText().toLowerCase();
+//
+//        if (query.isBlank()) {
+//            lblHeader.setText("Featured");
+//            renderCards(postService.getAllPosts());
+//            return;
+//        }
+//
+//        lblHeader.setText("Results");
+//
+//        renderCards(postService.searchPosts(query));
+//    }
+
     @FXML
     public void onSearchClick() {
-        String query = txtSearch.getText().toLowerCase();
+        String rawInput = txtSearch.getText();
 
-        if (query.isBlank()) {
-            lblHeader.setText("Featured");
-            renderCards(postService.getAllPosts());
+        // 1. Handle Null or empty/blank inputs (Trimming is key)
+        if (rawInput == null || rawInput.isBlank()) {
+            resetView();
             return;
         }
 
-        lblHeader.setText("Results");
+        String query = rawInput.strip().toLowerCase();
 
-        renderCards(postService.searchPosts(query));
+        // 2. Prevent short/spammy queries (Optional but recommended)
+        if (query.length() < 2) {
+            lblHeader.setText("Search term too short...");
+            return;
+        }
+
+        // 3. Execute Search
+        lblHeader.setText("Results for: \"" + query + "\"");
+        List<Post> results = postService.searchPosts(query);
+
+        if (results.isEmpty()) {
+            lblHeader.setText("No results found for \"" + query + "\"");
+        }
+
+        renderCards(results);
+    }
+
+    private void resetView() {
+        lblHeader.setText("Featured");
+        renderCards(postService.getAllPosts());
     }
 
     public void setPosts(List<Post> posts) {
@@ -63,35 +94,8 @@ public class HomeController {
     private void renderCards(List<Post> list) {
         cardsFlow.getChildren().clear();
 
-        for (Post p : list) {
-            VBox card = new VBox(8);
-            card.getStyleClass().add("post-card");
-            card.setPrefWidth(280);
-
-            Label title = new Label(p.getTitle());
-            title.getStyleClass().add("card-title");
-
-            Text excerpt = new Text();
-            String content = p.getContent() == null ? "" : p.getContent();
-            excerpt.setText(content.length() > 200 ? content.substring(0, 200) + "..." : content);
-            excerpt.getStyleClass().add("card-excerpt");
-            excerpt.wrappingWidthProperty().set(260);
-
-            Separator divider = new Separator();
-            divider.getStyleClass().add("card-divider");
-
-            HBox meta = new HBox(12);
-            meta.getStyleClass().add("card-meta");
-            Label author = new Label(p.getAuthorEmail());
-            author.getStyleClass().add("card-author");
-            Label likes = new Label(String.valueOf(p.getLikes()) + " ♥");
-            likes.getStyleClass().add("card-likes");
-            meta.getChildren().addAll(author, likes);
-
-            card.getChildren().addAll(title, excerpt, divider, meta);
-            FlowPane.setMargin(card, new Insets(8));
-
-            card.setOnMouseClicked(e -> {
+        for (Post post : list) {
+            PostCard card = new PostCard(post, p -> {
                 if (parentDashboard != null) {
                     parentDashboard.showPostDetail(p);
                 }
@@ -100,4 +104,5 @@ public class HomeController {
             cardsFlow.getChildren().add(card);
         }
     }
+
 }

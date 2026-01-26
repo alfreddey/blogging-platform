@@ -6,9 +6,9 @@ public class Comment {
     private String commentText;
     private String authorId;
 
-    public Comment(String commentText, String authorId) {
+    public Comment(String commentText, String commenterEmail) {
         this.commentText = commentText;
-        this.authorId = authorId;
+        this.commenterEmail = commenterEmail;
     }
 
     public Comment() {}

@@ -22,6 +22,9 @@
                         <Tooltip text="Home" style="-fx-font-size: 14px"/>
                     </tooltip>
                 </Button>
+                <Button fx:id="btnManage" mnemonicParsing="false" styleClass="nav-icon">
+                    <tooltip><Tooltip text="Manage Posts" style="-fx-font-size: 14px"/></tooltip>
+                </Button>
                 <Button fx:id="btnCreate" mnemonicParsing="false" styleClass="nav-icon">
                     <tooltip><Tooltip text="Create Post" style="-fx-font-size: 14px"/></tooltip>
                 </Button>

@@ -1,11 +1,9 @@
 package org.example.services;
 
-import org.example.interfaces.Cache;
 import org.example.interfaces.dao.CommentDAO;
 import org.example.interfaces.services.CommentService;
 import org.example.interfaces.services.PostService;
 import org.example.models.Comment;
-import org.example.models.Post;
 
 public class CommentServiceImpl implements CommentService {
     private final PostService postService = PostServiceImplRegistry.getInstance();
@@ -16,8 +14,8 @@ public class CommentServiceImpl implements CommentService {
     }
 
     @Override
-    public void addCommentToPost(String postId, String commenterId, String commentText) {
-        Comment comment = new Comment(commentText, commenterId);
+    public void addCommentToPost(String postId, String commenterEmail, String commentText) {
+        Comment comment = new Comment(commentText, commenterEmail);
 
         postService.getPostById(postId)
                 .getComments()

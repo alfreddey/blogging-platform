@@ -7,6 +7,7 @@ import java.util.List;
 public interface PostDAO {
     void insert(Post post);
     List<Post> getAll(int limit);
+    List<Post> getByAuthorEmail(String authorEmail);
     Post getById(String postId);
     void update(String postId, String newTitle, String newContent);
     void delete(String postId);

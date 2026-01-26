@@ -166,3 +166,32 @@
     -fx-font-weight: 700;
     -fx-text-fill: #0f1724;
 }
+
+
+.delete-button {
+    -fx-background-color: #ff4d4d99;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 50%; /* Makes it a circle */
+    -fx-min-width: 16px;
+    -fx-min-height: 16px;
+    -fx-max-width: 16px;
+    -fx-max-height: 16px;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 1);
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.delete-button:hover {
+    -fx-background-color: #ff1a1a;
+    -fx-scale-x: 1.1; /* Slight pop effect */
+    -fx-scale-y: 1.1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 2);
+}
+
+.delete-button:pressed {
+    -fx-scale-x: 0.95;
+    -fx-background-color: #cc0000;
+}

@@ -12,7 +12,6 @@ import org.example.interfaces.services.CommentService;
 import org.example.interfaces.services.UserService;
 import org.example.models.Post;
 import org.example.services.CommentServiceImpl;
-import org.example.services.PostServiceImplRegistry;
 import org.example.services.UserServiceImpl;
 
 public class PostDetailController {
@@ -35,7 +34,7 @@ public class PostDetailController {
 
         if (!comment.isEmpty()) {
             var user = userService.getUserByEmail(currentUserEmail);
-            commentService.addCommentToPost(currentPost.getId(), user.getId(), comment);
+            commentService.addCommentToPost(currentPost.getId(), currentUserEmail, comment);
             commentsContainer.getChildren().add(new Label(currentUserEmail + ": " + comment));
             txtCommentInput.clear();
         }
@@ -45,6 +44,7 @@ public class PostDetailController {
         this.currentPost = post;
         this.currentUserEmail = post.getAuthorEmail();
         this.parent = parent;
+
         lblTitle.setText(post.getTitle());
         lblMetadata.setText("By: " + post.getAuthorEmail() + " | " + post.getLikes() + " Likes");
         txtContent.setText(post.getContent());
@@ -55,7 +55,6 @@ public class PostDetailController {
 
         if (post.getComments() != null) {
             post.getComments().forEach(comment -> {
-//                Label commentLabel = new Label(comment.getAuthorId() + ": " + comment.getCommentText());
                 Label commentLabel = new Label(currentUserEmail + ": " + comment.getCommentText());
                 commentsContainer.getChildren().add(commentLabel);
             });

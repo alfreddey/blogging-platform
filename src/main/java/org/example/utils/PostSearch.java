@@ -1,6 +1,6 @@
 package org.example.utils;
 
-import org.example.interfaces.Cache;
+import org.example.interfaces.PostCache;
 import org.example.models.Post;
 
 import java.util.List;
@@ -22,7 +22,7 @@ public class PostSearch {
         return null;
     }
 
-    public static List<Post> searchByKeyword(Cache<Post> posts, String keyword) {
+    public static List<Post> searchByKeyword(PostCache<Post> posts, String keyword) {
         return posts.getAll().stream()
                 .filter(post -> post.getTitle().toLowerCase().contains(keyword.toLowerCase()) ||
                                 post.getContent().toLowerCase().contains(keyword.toLowerCase()))

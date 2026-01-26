@@ -13,92 +13,88 @@ import org.example.models.Post;
 import org.example.interfaces.services.PostService;
 import org.example.services.CommentServiceImpl;
 import org.example.services.PostServiceImplRegistry;
+import org.example.ui.PageLoader;
+import org.example.utils.AsyncRunner;
 
 import java.io.IOException;
 import java.lang.reflect.Constructor;
+import java.util.ArrayList;
 import java.util.List;
 
 public class DashboardController {
 
-    @FXML private Button btnHome, btnCreate, btnLogout;
-    @FXML private StackPane pageContainer;
+    @FXML
+    private Button btnHome, btnCreate, btnLogout, btnManage;
+    @FXML
+    private StackPane pageContainer;
     private final PostService postService = PostServiceImplRegistry.getInstance();
     private final CommentService commentService = new CommentServiceImpl(new MongoDBCommentDAO());
+    private PageLoader pageLoader;
+
 
     @FXML
     public void initialize() {
+        pageLoader = new PageLoader(pageContainer);
+
         setIcon(btnHome, "fa-home", "🏠");
         setIcon(btnCreate, "fa-plus", "➕");
         setIcon(btnLogout, "fa-sign-out-alt", "🚪");
+        setIcon(btnManage, "fa-edit", "📝");
 
         btnHome.setOnAction(e -> loadHomeFromDb());
         btnCreate.setOnAction(e -> showCreatePost());
         btnLogout.setOnAction(e -> onLogout());
+        btnManage.setOnAction(e -> showManagePost());
 
         loadHomeFromDb();
     }
 
+
     private void loadHomeFromDb() {
         pageContainer.getChildren().setAll(new Label("Loading posts..."));
 
-        Task<List<Post>> task = new Task<>() {
-            @Override
-            protected List<Post> call() {
-                System.out.println("Fetching posts from DB...");
-                return postService.getAllPosts();
-            }
-        };
-
-        task.setOnSucceeded(evt -> {
-            System.out.println("Posts loaded: " + task.getValue().size());
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/home.fxml"));
-                Node page = loader.load();
-
-                HomeController controller = loader.getController();
-                controller.setPosts(task.getValue());
-                controller.setParentController(this);
-
-                pageContainer.getChildren().setAll(page);
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                pageContainer.getChildren().setAll(new Label("Failed to load home.fxml"));
-            }
-        });
-
-        task.setOnFailed(evt -> {
-            Throwable ex = task.getException();
-            ex.printStackTrace();
-            pageContainer.getChildren().setAll(
-                    new Label("Failed to load posts: " + ex.getMessage())
-            );
-        });
-
-        Thread t = new Thread(task, "post-loader");
-        t.setDaemon(true);
-        t.start();
+        AsyncRunner.run(
+                postService::getAllPosts,
+                posts -> pageLoader.load("/fxml/home.fxml",
+                        (HomeController controller) -> {
+                            controller.setPosts(posts);
+                            controller.setParentController(this);
+                        }
+                ),
+                ex -> {
+                    ex.printStackTrace();
+                    pageContainer.getChildren().setAll(
+                            new Label("Failed to load posts: " + ex.getMessage())
+                    );
+                }
+        );
     }
 
-
     private void showCreatePost() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/create_post.fxml"));
-            Node page = loader.load();
+        pageLoader.load("/fxml/create_post.fxml",
+                (CreatePostController controller) ->
+                        controller.setParentController(this)
+        );
+    }
 
-            CreatePostController controller = loader.getController();
-            controller.setParentController(this);
+    public void showPostDetail(Post post) {
+        pageLoader.load("/fxml/post_detail.fxml",
+                (PostDetailController controller) ->
+                        controller.setPostData(post, this)
+        );
+    }
 
-            pageContainer.getChildren().setAll(page);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+    public void showManagePost() {
+        pageLoader.load("/fxml/manage_post.fxml");
     }
 
     public void navigateToHome() {
         loadHomeFromDb();
     }
 
-    private void onLogout() { System.out.println("Logout pressed"); }
+    private void onLogout() {
+        System.out.println("Logout pressed");
+    }
 
     private void setIcon(Button btn, String ikonli, String fallback) {
         try {
@@ -112,15 +108,5 @@ public class DashboardController {
             l.setStyle("-fx-font-size:18px; -fx-text-fill: #cbd5e1;");
             btn.setGraphic(l);
         }
-    }
-
-    public void showPostDetail(Post post) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/post_detail.fxml"));
-            Node page = loader.load();
-            PostDetailController controller = loader.getController();
-            controller.setPostData(post, this);
-            pageContainer.getChildren().setAll(page);
-        } catch (IOException e) { e.printStackTrace(); }
     }
 }

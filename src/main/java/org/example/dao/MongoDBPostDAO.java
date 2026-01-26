@@ -56,6 +56,7 @@ public class MongoDBPostDAO implements PostDAO {
                 .append("title", post.getTitle())
                 .append("content", post.getContent())
                 .append("authorId", new ObjectId(author.getId()))
+                .append("authorEmail", post.getAuthorEmail())
                 .append("likes", 0)
                 .append("tags", tags) // must be Array
                 .append("comments", new ArrayList<Document>())
@@ -92,6 +93,20 @@ public class MongoDBPostDAO implements PostDAO {
         } else {
             return null;
         }
+    }
+
+    public List<Post> getByAuthorEmail(String authorEmail) {
+        List<Post> results = new ArrayList<>();
+        FindIterable<Document> docs = postCollection.find(eq("authorEmail", authorEmail));
+
+        try (MongoCursor<Document> it = docs.iterator()) {
+            while (it.hasNext()) {
+                Document d = it.next();
+                results.add(documentToPost(d));
+            }
+        }
+
+        return results;
     }
 
     @Override
@@ -135,9 +150,6 @@ public class MongoDBPostDAO implements PostDAO {
     }
 
     private Post documentToPost(Document doc) {
-        var authorId = doc.getObjectId("authorId");
-        var postAuthor = userDAO.getById(authorId.toHexString());
-
         var post = new Post();
 
         post.setId(doc.getObjectId("_id").toHexString());
@@ -145,7 +157,7 @@ public class MongoDBPostDAO implements PostDAO {
         post.setTitle(doc.getString("title"));
         post.setContent(doc.getString("content"));
         post.setLikes(doc.getInteger("likes", 0));
-        post.setAuthorEmail(postAuthor.getEmail());
+        post.setAuthorEmail(doc.getString("authorEmail"));
         post.setTags((List<String>) doc.get("tags"));
 
         List<Document> commentDocs = doc.getList("comments", Document.class);
@@ -154,7 +166,7 @@ public class MongoDBPostDAO implements PostDAO {
             List<Comment> comments = commentDocs.stream()
                     .map(cDoc -> new Comment(
                             cDoc.getString("text"),
-                            cDoc.getObjectId("authorId").toHexString()))
+                            cDoc.getString("authorEmail")))
                     .toList();
             post.setComments(new ArrayList<>(comments));
         }
